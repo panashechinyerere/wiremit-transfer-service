@@ -1,7 +1,9 @@
 Wiremit is an international money transfer and global payments platform for individuals, businesses, and developers.
 Key capabilities include:
 • Personal: Fast cross-border transfers with transparent pricing and competitive exchange rates.
+
 • Business: Multi-currency fiat accounts and stablecoin wallets with currency on- and off-ramping.
+
 • Developers: APIs and SDKs to integrate global payout and transfer workflows.
 
 # Wiremit Transfer Service
