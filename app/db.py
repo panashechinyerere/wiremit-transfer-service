@@ -1,25 +1,22 @@
-import os
-from contextlib import contextmanager
+﻿import os
 import psycopg
 from psycopg.rows import dict_row
 
 
 def get_database_url() -> str:
-    url = os.getenv("DATABASE_URL")
+    url = os.getenv("DATABASE_URL", "").strip()
     if url:
+        if url.startswith("postgres://"):
+            url = "postgresql://" + url[len("postgres://"):]
         return url
-    user = os.getenv("POSTGRES_USER", "wiremit_user")
-    password = os.getenv("POSTGRES_PASSWORD", "wiremit_pass")
-    host = os.getenv("POSTGRES_HOST", "localhost")
-    port = os.getenv("POSTGRES_PORT", "5432")
-    db = os.getenv("POSTGRES_DB", "wiremit_db")
-    return f"postgresql://{user}:{password}@{host}:{port}/{db}"
+
+    host = os.getenv("DB_HOST", "localhost")
+    port = os.getenv("DB_PORT", "5432")
+    name = os.getenv("DB_NAME", "wiremit_db")
+    user = os.getenv("DB_USER", "wiremit_user")
+    password = os.getenv("DB_PASSWORD", "wiremit_pass")
+    return f"postgresql://{user}:{password}@{host}:{port}/{name}"
 
 
-@contextmanager
 def get_db_connection():
-    conn = psycopg.connect(get_database_url(), row_factory=dict_row)
-    try:
-        yield conn
-    finally:
-        conn.close()
+    return psycopg.connect(get_database_url(), row_factory=dict_row)
