@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: wiremit_user
+          POSTGRES_PASSWORD: wiremit_pass
+          POSTGRES_DB: wiremit_db
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Initialize database schema and sample data
+        env:
+          PGPASSWORD: wiremit_pass
+        run: |
+          psql -h localhost -U wiremit_user -d wiremit_db -v ON_ERROR_STOP=1 -f schema.sql
+          psql -h localhost -U wiremit_user -d wiremit_db -v ON_ERROR_STOP=1 -f sample_data.sql
+
+      - name: Run test suite
+        env:
+          DATABASE_URL: postgresql://wiremit_user:wiremit_pass@localhost:5432/wiremit_db
+        run: pytest -v
