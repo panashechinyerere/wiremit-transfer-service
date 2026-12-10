@@ -400,6 +400,10 @@
       }
 
       await loadTransfers();
+document.querySelectorAll('form button[type="submit"], #submitBtn, #createTransferBtn').forEach(btn => {
+  btn.disabled = false;
+  if (btn.textContent.includes('Creating')) btn.textContent = 'Create Transfer';
+});
     }
 
     function updateStats(transfers) {
@@ -475,6 +479,10 @@
         await api(`/transfers/${encodeURIComponent(id)}/cancel`, { method: "PATCH" });
         showAlert(`Transfer #${id} has been cancelled.`, "success");
         await loadTransfers();
+document.querySelectorAll('form button[type="submit"], #submitBtn, #createTransferBtn').forEach(btn => {
+  btn.disabled = false;
+  if (btn.textContent.includes('Creating')) btn.textContent = 'Create Transfer';
+});
       } catch (error) {
         showAlert(error.message, "error");
       }
@@ -506,6 +514,10 @@
         });
         showAlert(`Transfer #${data.id} created successfully. Total payable: ${money(data.total)}.`, "success");
         await loadTransfers();
+document.querySelectorAll('form button[type="submit"], #submitBtn, #createTransferBtn').forEach(btn => {
+  btn.disabled = false;
+  if (btn.textContent.includes('Creating')) btn.textContent = 'Create Transfer';
+});
       } catch (error) {
         showAlert(error.message || "Transfer could not be created.", "error");
       } finally {
@@ -536,3 +548,4 @@
   </script>
 </body>
 </html>
+
