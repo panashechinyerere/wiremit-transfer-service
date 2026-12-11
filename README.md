@@ -26,8 +26,69 @@ The app focuses primarily on **Backend Engineering and Data Integrity**:
   Audit logging & state transitions:
 - Record status transition timestamps (paid_at, cancelled_at) and an immutable ledger/event table for reconciliation.
 
-## Getting Started
+**How to run
+Live Deployment**
 
-1. **Configure environment variables:**
-      bash
-      cp .env.example .env
+Web Dashboard & API: https://wiremit-transfer-service-y5r0.onrender.com/docs#/System/health_check_health_get
+Interactive API Docs (Swagger UI): https://wiremit-transfer-service-y5r0.onrender.com/docs#/System/health_check_health_get
+
+Health Check: https://wiremit-transfer-service.onrender.com/health
+
+Tech Stack
+
+Backend: Python 3.12, FastAPI, Uvicorn, Pydantic v2, psycopg (v3)
+
+Database: PostgreSQL 16 (with CHECK constraints, indexes, and row-level locking)
+
+Frontend: Responsive HTML/Tailwind/JavaScript dashboard (app/static/index.html) & Flutter client (wiremit_app/)
+
+DevOps & Testing: Docker, Docker Compose, Pytest, GitHub Actions CI
+
+How to Run (Docker Compose)
+
+Running with Docker Compose starts both PostgreSQL 16 and the FastAPI service in isolated containers and automatically initializes sql/schema.sql and sql/sample_data.sql.
+
+Prerequisites
+
+Docker Desktop (or Docker Engine with Docker Compose v2) installed and running.
+
+Steps
+
+Clone the repository:
+
+git clone https://github.com/panashechinyerere/wiremit-transfer-service.git
+cd wiremit-transfer-service
+
+
+Build and start the containers:
+
+docker compose up --build -d
+
+
+Verify the service is healthy:
+
+curl http://localhost:8000/health
+
+
+Expected response:
+
+{"status":"ok"}
+
+
+Open the application in your browser:
+
+Money Transfer Dashboard: http://localhost:8000/
+
+Swagger API Documentation: http://localhost:8000/docs
+
+Run the automated test suite inside Docker:
+
+docker compose exec api pytest -v
+
+
+Stop the containers (when finished):
+
+docker compose down
+
+
+(Use docker compose down -v if you want to wipe the database volume and re-seed from scratch.)
