@@ -45,6 +45,8 @@ Frontend: Responsive HTML/Tailwind/JavaScript dashboard (app/static/index.html) 
 DevOps & Testing: Docker, Docker Compose, Pytest, GitHub Actions CI
 
 How to Run (Docker Compose)
+start Docker app 
+download and start Vscode terminal
 
 Running with Docker Compose starts both PostgreSQL 16 and the FastAPI service in isolated containers and automatically initializes sql/schema.sql and sql/sample_data.sql.
 
@@ -56,39 +58,39 @@ Steps
 
 Clone the repository:
 
-git clone https://github.com/panashechinyerere/wiremit-transfer-service.git
-cd wiremit-transfer-service
+  **git clone https://github.com/panashechinyerere/wiremit-transfer-service.git
+cd wiremit-transfer-service**
 
 
 Build and start the containers:
 
-docker compose up --build -d
-
+  **docker compose up --build -d
+**
 
 Verify the service is healthy:
 
-curl http://localhost:8000/health
+**curl http://localhost:8000/health**
 
 
 Expected response:
 
-{"status":"ok"}
+  {"status":"ok"}
 
 
 Open the application in your browser:
 
-Money Transfer Dashboard: http://localhost:8000/
+**  **Money Transfer Dashboard: http://localhost:8000/**
 
-Swagger API Documentation: http://localhost:8000/docs
+  **Swagger API Documentation: http://localhost:8000/docs****
 
 Run the automated test suite inside Docker:
 
-docker compose exec api pytest -v
+  **docker compose exec api pytest -v**
 
 
 Stop the containers (when finished):
 
-docker compose down
+  **docker compose down**
 
 
 (Use docker compose down -v if you want to wipe the database volume and re-seed from scratch.)
